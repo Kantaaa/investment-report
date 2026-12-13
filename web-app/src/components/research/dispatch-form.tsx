@@ -102,7 +102,7 @@ export function DispatchForm({
         />
       </Field>
       <details className="rounded-lg border border-border-subtle bg-surface p-3" open={Boolean(initial?.ticker || initial?.type || initial?.phase || initial?.metrics?.length)}>
-        <summary className="cursor-pointer font-body-compact text-body-compact text-text-primary">More options · ticker, type, phase, your numbers</summary>
+        <summary className="cursor-pointer rounded-sm font-body-compact text-body-compact text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">More options · ticker, type, phase, your numbers</summary>
         <div className="grid gap-3 pt-3 sm:grid-cols-3">
         <Field label="Ticker (optional)" htmlFor="dispatch-ticker">
           <input
@@ -154,6 +154,7 @@ export function DispatchForm({
           {metrics.length < 3 ? <Button type="button" variant="outline" size="sm" onClick={() => setMetrics([...metrics, { label: "", value: "" }])}>Add your number</Button> : null}
         </div>
       </details>
+      <p className="font-body-compact text-body-compact text-text-secondary">Ticker is optional. Your numbers are personal estimates, separate from Portfolio purchases and market quotes.</p>
       {error ? (
         <p id="dispatch-title-error" role="alert" className="text-xs text-destructive">
           {error}

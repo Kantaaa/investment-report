@@ -146,7 +146,8 @@ export function ResearchView({ snapshots = {} }: ResearchViewProps = {}) {
     try {
       const created = createDispatch(input);
       refresh();
-      clearStatus();
+      setStatusKind("info");
+      setStatus("Note saved on this device.");
       setMode({ kind: "view", id: created.id });
       router.replace(
         `/research?view=dispatches&id=${encodeURIComponent(created.id)}`,
@@ -161,7 +162,8 @@ export function ResearchView({ snapshots = {} }: ResearchViewProps = {}) {
     try {
       updateDispatch(id, input);
       refresh();
-      clearStatus();
+      setStatusKind("info");
+      setStatus("Changes saved on this device.");
       setMode({ kind: "view", id });
       router.replace(`/research?view=dispatches&id=${encodeURIComponent(id)}`, {
         scroll: false,
@@ -208,13 +210,18 @@ export function ResearchView({ snapshots = {} }: ResearchViewProps = {}) {
   let body: ReactNode;
   if (mode.kind === "new") {
     body = (
-      <DispatchForm
-        key={routeTicker ?? "new"}
-        initial={routeTicker ? { title: "", body: "", ticker: routeTicker, phase: "follow_up" } : undefined}
-        submitLabel="Save note"
-        onSave={handleSaveNew}
-        onCancel={handleBackToList}
-      />
+      <div className="max-w-3xl space-y-4">
+        <div><h2 className="font-h2 text-h2 text-text-primary">New note</h2><p className="text-text-secondary">Capture the thought first. Add a ticker and details later.</p></div>
+        <div className="rounded-lg border border-border-subtle bg-surface p-card-padding">
+          <DispatchForm
+            key={routeTicker ?? "new"}
+            initial={routeTicker ? { title: "", body: "", ticker: routeTicker, phase: "follow_up" } : undefined}
+            submitLabel="Save note"
+            onSave={handleSaveNew}
+            onCancel={handleBackToList}
+          />
+        </div>
+      </div>
     );
   } else if (mode.kind === "view") {
     const dispatch = items.find((item) => item.id === mode.id);
@@ -247,25 +254,8 @@ export function ResearchView({ snapshots = {} }: ResearchViewProps = {}) {
     ) : (
       <MissingDispatch onBack={handleBackToList} />
     );
-  } else if (query.trim()) {
-    body = (
-      <div className="space-y-6">
-        <section className="space-y-2">
-          <h2 className="font-h2 text-h2 text-text-primary">Matching cases</h2>
-          <ThesesOverview
-            onNewThesis={openNewThesisDialog}
-            onNewNote={handleNewDispatch}
-            snapshots={snapshots}
-            query={query}
-          />
-        </section>
-        <section className="space-y-2">
-          <DispatchList items={items} onSelect={handleSelect} query={query} />
-        </section>
-      </div>
-    );
   } else if (tab === "theses") {
-    body = <div className="space-y-5"><ThesesOverview onNewThesis={openNewThesisDialog} onNewNote={handleNewDispatch} snapshots={snapshots} query={query} />{items.length && !query ? <section className="space-y-2"><h2 className="font-h2 text-h2 text-text-primary">Latest notes</h2><ul className="grid gap-2 sm:grid-cols-3">{items.slice(0, 3).map((note) => <li key={note.id}><button type="button" onClick={() => handleSelect(note.id)} className="w-full rounded-lg border border-border-subtle bg-surface p-3 text-left hover:bg-surface-variant/40"><span className="block truncate font-body-compact text-body-compact font-semibold">{note.title}</span><span className="text-xs text-text-secondary">{note.ticker ? `${note.ticker} · ` : ""}{note.createdAt.slice(0, 10)}</span></button></li>)}</ul></section> : null}</div>;
+    body = <div className="space-y-5"><ThesesOverview onNewThesis={openNewThesisDialog} onNewNote={handleNewDispatch} snapshots={snapshots} query={query} />{items.length && !query.trim() ? <section className="space-y-2 border-t border-border-subtle pt-4"><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-h2 text-h2 text-text-primary">Latest notes</h2><Button type="button" variant="ghost" size="sm" onClick={() => selectTab("dispatches")}>See all notes →</Button></div><ul className="grid gap-2 sm:grid-cols-2">{items.slice(0, 2).map((note) => <li key={note.id}><button type="button" onClick={() => handleSelect(note.id)} className="w-full min-w-0 rounded-lg border border-border-subtle bg-surface p-3 text-left hover:bg-surface-variant/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><span className="block truncate font-body-compact text-body-compact font-semibold">{note.title}</span><span className="text-xs text-text-secondary">{note.ticker ? `${note.ticker} · ` : "Without ticker · "}{note.createdAt.slice(0, 10)}</span></button></li>)}</ul></section> : null}</div>;
   } else {
     body = (
       <DispatchList
@@ -287,7 +277,7 @@ export function ResearchView({ snapshots = {} }: ResearchViewProps = {}) {
           <Button type="button" variant="outline" onClick={openNewThesisDialog}><BookOpen className="size-4" aria-hidden="true" />New case</Button>
         </div>
       ) : null}
-      {showListChrome && !query.trim() ? (
+      {showListChrome ? (
         <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
           <div
             role="tablist"
@@ -318,8 +308,8 @@ export function ResearchView({ snapshots = {} }: ResearchViewProps = {}) {
           </div>
         </div>
       ) : null}
-      {showListChrome ? <label className="block space-y-1 font-body-compact text-body-compact text-text-secondary"><span>Search cases and notes</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ticker, title, or your words" className="w-full rounded-md border border-border-subtle bg-surface px-3 py-2 text-text-primary" /></label> : null}
-      {showListChrome && !query.trim() ? (
+      {showListChrome ? <label className="block max-w-sm space-y-1 font-body-compact text-body-compact text-text-secondary"><span>Search {tab === "theses" ? "cases" : "notes"}</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ticker, title, or your words" className="w-full rounded-md border border-border-subtle bg-surface px-3 py-2 text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" /></label> : null}
+      {showListChrome ? (
         <div
           id={`research-panel-${tab}`}
           role="tabpanel"

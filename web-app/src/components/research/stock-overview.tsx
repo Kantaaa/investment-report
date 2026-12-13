@@ -181,7 +181,7 @@ export function StockOverview({
       {/* Stats grid */}
       {visibleStats.length ? (
       <div className="border-t border-border-subtle pt-4">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-2 min-[370px]:grid-cols-2 sm:grid-cols-4">
           {visibleStats.map((row) => (
             <div
               key={row.label}
