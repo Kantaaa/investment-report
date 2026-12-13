@@ -70,6 +70,12 @@ export function ResearchView({ snapshots = {} }: ResearchViewProps = {}) {
     else setMode({ kind: "list" });
   }, [routeId, routeNew]);
 
+  useEffect(() => {
+    if (ready && mode.kind === "new") {
+      document.getElementById("dispatch-title")?.focus();
+    }
+  }, [ready, mode.kind]);
+
   function refresh() {
     setItems(getDispatches());
   }
