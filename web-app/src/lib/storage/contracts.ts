@@ -65,6 +65,9 @@ export interface DispatchInput {
   title: string;
   body: string;
   ticker?: string;
+  type?: ResearchDispatch["type"] | "";
+  phase?: ResearchDispatch["phase"] | "";
+  metrics?: ResearchDispatch["metrics"];
 }
 
 export interface ResearchRepository {

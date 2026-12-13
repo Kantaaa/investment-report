@@ -46,6 +46,8 @@ export function DispatchView({ dispatch, onBack, onEdit, onDelete }: DispatchVie
         <h1 className="font-h1 text-h1 text-text-primary">{dispatch.title}</h1>
         <div className="flex flex-wrap items-center gap-2">
           {dispatch.ticker ? <Tag className="font-data-mono">{dispatch.ticker}</Tag> : null}
+          {dispatch.type ? <Tag>{({ research: "Research", theory: "Theory", thought: "Thought" } as const)[dispatch.type]}</Tag> : null}
+          {dispatch.phase ? <Tag>{({ before_buy: "Before buying", at_buy: "At purchase", follow_up: "Follow-up" } as const)[dispatch.phase]}</Tag> : null}
           <span className="font-label-caps text-label-caps text-text-secondary uppercase">
             Created {fmtDateTime(dispatch.createdAt)}
           </span>
@@ -65,11 +67,12 @@ export function DispatchView({ dispatch, onBack, onEdit, onDelete }: DispatchVie
           </p>
         )}
       </div>
+      {dispatch.metrics?.length ? <div className="rounded-lg border border-border-subtle bg-surface p-card-padding"><h2 className="mb-2 font-h2 text-h2">Your numbers</h2><dl className="grid gap-2 sm:grid-cols-3">{dispatch.metrics.map((metric, index) => <div key={`${metric.label}-${index}`}><dt className="text-xs text-text-secondary">{metric.label}</dt><dd className="font-data-mono">{metric.value}</dd></div>)}</dl><p className="mt-2 text-xs text-text-secondary">Your own estimates, separate from Portfolio and market quotes.</p></div> : null}
       <ConfirmDialog
         open={confirmDelete}
-        title="Delete this dispatch?"
+        title="Delete this note?"
         description={`Delete “${dispatch.title}” from this browser? This cannot be undone.`}
-        confirmLabel="Delete dispatch"
+        confirmLabel="Delete note"
         destructive
         onConfirm={() => {
           setConfirmDelete(false);
