@@ -1,6 +1,6 @@
 {
   "symbol": "NFLX",
-  "generatedAt": "2026-12-12T11:56:40.172236+00:00",
+  "generatedAt": "2026-12-15T16:10:27.502113+00:00",
   "description": "Netflix, Inc. provides entertainment services worldwide. The company offers television (TV) series, documentaries, feature films, games, and live programming across various genres and languages. It also provides members the ability to receive streaming content through a host of internet-connected devices, including TVs, digital video players, TV set-top boxes, and mobile devices. The company comprises a 55-acre film and television production lot in Studio City, Los Angeles. Netflix, Inc. was incorporated in 1997 and is headquartered in Los Gatos, California.",
   "industry": "Entertainment",
   "sector": "Communication Services",
@@ -10,10 +10,10 @@
   "city": "Los Gatos",
   "state": "CA",
   "metrics": {
-    "trailingPE": 17.887283,
-    "forwardPE": 16.466106,
-    "priceToBook": 8.677791,
-    "enterpriseToEbitda": 16.021,
+    "trailingPE": 16.881502,
+    "forwardPE": 15.545034,
+    "priceToBook": 8.189849,
+    "enterpriseToEbitda": 15.872,
     "dividendYield": 0.0,
     "payoutRatio": 0.0,
     "profitMargins": 0.29691,
@@ -25,10 +25,10 @@
   },
   "analyst": {
     "recommendationMean": 1.96154,
-    "targetMeanPrice": 83.80909
+    "targetMeanPrice": 83.69545
   },
   "calendar": {
-    "earningsDate": "2027-01-19",
+    "earningsDate": "2027-01-21",
     "lastFiscalYearEnd": "2025-12-31"
   },
   "news": [],

@@ -1,41 +1,17 @@
 {
   "symbol": "AMD",
   "meta": {
-    "generatedAt": "2026-12-12T11:56:40.172236+00:00",
+    "generatedAt": "2026-12-15T16:10:27.502113+00:00",
     "name": "Advanced Micro Devices, Inc.",
     "currency": "USD",
     "exchange": "NMS",
     "sector": "Technology",
     "industry": "Semiconductors",
-    "marketCap": 695590977536.0,
-    "peRatio": 89.80342,
+    "marketCap": 683969478656.0,
+    "peRatio": 88.30304,
     "dividendYield": 0.0
   },
   "daily": [
-    {
-      "date": "2016-12-12",
-      "open": 10.4,
-      "high": 10.93,
-      "low": 10.38,
-      "close": 10.68,
-      "volume": 63342900
-    },
-    {
-      "date": "2016-12-13",
-      "open": 10.75,
-      "high": 10.8,
-      "low": 10.4,
-      "close": 10.54,
-      "volume": 46967800
-    },
-    {
-      "date": "2016-12-14",
-      "open": 10.43,
-      "high": 10.74,
-      "low": 10.27,
-      "close": 10.55,
-      "volume": 46968600
-    },
     {
       "date": "2016-12-15",
       "open": 10.68,
@@ -20122,7 +20098,23 @@
       "high": 424.4,
       "low": 402.69,
       "close": 420.28,
-      "volume": 24085700
+      "volume": 24149600
+    },
+    {
+      "date": "2026-12-14",
+      "open": 417.72,
+      "high": 438.98,
+      "low": 407.78,
+      "close": 408.5,
+      "volume": 22492400
+    },
+    {
+      "date": "2026-12-15",
+      "open": 410.95,
+      "high": 420.47,
+      "low": 403.6879,
+      "close": 413.33,
+      "volume": 7557758
     }
   ]
 }

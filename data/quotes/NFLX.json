@@ -1,41 +1,17 @@
 {
   "symbol": "NFLX",
   "meta": {
-    "generatedAt": "2026-12-12T11:56:40.172236+00:00",
+    "generatedAt": "2026-12-15T16:10:27.502113+00:00",
     "name": "Netflix, Inc.",
     "currency": "USD",
     "exchange": "NMS",
     "sector": "Communication Services",
     "industry": "Entertainment",
-    "marketCap": 254140514304.0,
-    "peRatio": 17.887283,
+    "marketCap": 239850504192.0,
+    "peRatio": 16.881502,
     "dividendYield": 0.0
   },
   "daily": [
-    {
-      "date": "2016-12-12",
-      "open": 12.284,
-      "high": 12.403,
-      "low": 12.23,
-      "close": 12.283,
-      "volume": 39176000
-    },
-    {
-      "date": "2016-12-13",
-      "open": 12.351,
-      "high": 12.509,
-      "low": 12.278,
-      "close": 12.378,
-      "volume": 55645000
-    },
-    {
-      "date": "2016-12-14",
-      "open": 12.343,
-      "high": 12.44,
-      "low": 12.25,
-      "close": 12.344,
-      "volume": 61103000
-    },
     {
       "date": "2016-12-15",
       "open": 12.344,
@@ -20122,7 +20098,23 @@
       "high": 62.71,
       "low": 58.81,
       "close": 61.89,
-      "volume": 60746100
+      "volume": 60833600
+    },
+    {
+      "date": "2026-12-14",
+      "open": 62.22,
+      "high": 62.27,
+      "low": 58.9,
+      "close": 59.41,
+      "volume": 46961800
+    },
+    {
+      "date": "2026-12-15",
+      "open": 59.48,
+      "high": 59.58,
+      "low": 57.95,
+      "close": 58.41,
+      "volume": 10441109
     }
   ]
 }

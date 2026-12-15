@@ -1,41 +1,17 @@
 {
   "symbol": "TSLA",
   "meta": {
-    "generatedAt": "2026-12-12T11:56:40.172236+00:00",
+    "generatedAt": "2026-12-15T16:10:27.502113+00:00",
     "name": "Tesla, Inc.",
     "currency": "USD",
     "exchange": "NMS",
     "sector": "Consumer Cyclical",
     "industry": "Auto Manufacturers",
-    "marketCap": 1380184621056.0,
-    "peRatio": 387.9667,
+    "marketCap": 1460188348416.0,
+    "peRatio": 410.45557,
     "dividendYield": 0.0
   },
   "daily": [
-    {
-      "date": "2016-12-12",
-      "open": 12.8533,
-      "high": 12.9613,
-      "low": 12.7453,
-      "close": 12.8287,
-      "volume": 36583500
-    },
-    {
-      "date": "2016-12-13",
-      "open": 12.8787,
-      "high": 13.4187,
-      "low": 12.8667,
-      "close": 13.21,
-      "volume": 102358500
-    },
-    {
-      "date": "2016-12-14",
-      "open": 13.2493,
-      "high": 13.5333,
-      "low": 13.1173,
-      "close": 13.246,
-      "volume": 62263500
-    },
     {
       "date": "2016-12-15",
       "open": 13.2273,
@@ -20122,7 +20098,23 @@
       "high": 352.95,
       "low": 343.6,
       "close": 349.17,
-      "volume": 31165600
+      "volume": 31249500
+    },
+    {
+      "date": "2026-12-14",
+      "open": 357.1,
+      "high": 370.58,
+      "low": 349.03,
+      "close": 362.57,
+      "volume": 44043600
+    },
+    {
+      "date": "2026-12-15",
+      "open": 375.72,
+      "high": 379.02,
+      "low": 367.19,
+      "close": 369.305,
+      "volume": 15897317
     }
   ]
 }
