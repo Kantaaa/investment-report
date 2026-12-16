@@ -1,25 +1,17 @@
 {
   "symbol": "BABA",
   "meta": {
-    "generatedAt": "2026-12-15T16:10:27.502113+00:00",
+    "generatedAt": "2026-12-16T09:56:36.996724+00:00",
     "name": "Alibaba Group Holding Limited",
     "currency": "USD",
     "exchange": "NYQ",
     "sector": "Consumer Cyclical",
     "industry": "Internet Retail",
-    "marketCap": 209368645632.0,
-    "peRatio": 12.496285,
+    "marketCap": 206381219840.0,
+    "peRatio": 12.31798,
     "dividendYield": 1.23
   },
   "daily": [
-    {
-      "date": "2016-12-15",
-      "open": 84.6947,
-      "high": 85.2593,
-      "low": 83.509,
-      "close": 83.6125,
-      "volume": 19215500
-    },
     {
       "date": "2016-12-16",
       "open": 83.7537,
@@ -20106,15 +20098,7 @@
       "high": 87.255,
       "low": 84.9,
       "close": 85.35,
-      "volume": 7931400
-    },
-    {
-      "date": "2026-12-15",
-      "open": 85.35,
-      "high": 85.5183,
-      "low": 83.71,
-      "close": 84.1,
-      "volume": 3134382
+      "volume": 7992100
     }
   ]
 }
