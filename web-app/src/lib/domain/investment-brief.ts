@@ -31,9 +31,13 @@ export interface NormalizedEvent {
   symbol: string;
   type: EventType;
   date: string;
+  /** Stable first-observed time, retained when the public event ledger is regenerated. */
+  observedAt: string;
   title: string;
   importance: "low" | "medium" | "high";
   sourceCount: number;
+  /** Public source URLs or paths to public market-data artifacts. */
+  sourceRefs: string[];
   summary: string;
 }
 
@@ -123,15 +127,36 @@ function date(value: unknown, path: string): string {
   return result;
 }
 
+function timestamp(value: unknown, path: string): string {
+  const result = string(value, path);
+  if (Number.isNaN(Date.parse(result)) || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(result)) fail(path, "invalid timestamp");
+  return result;
+}
+
 function event(value: unknown, path: string): NormalizedEvent {
-  const v = object(value, path, ["id", "symbol", "type", "date", "title", "importance", "sourceCount", "summary"]);
+  const v = object(value, path, ["id", "symbol", "type", "date", "observedAt", "title", "importance", "sourceCount", "sourceRefs", "summary"]);
   if (typeof v.sourceCount !== "number" || !Number.isSafeInteger(v.sourceCount) || v.sourceCount < 1) fail(`${path}.sourceCount`, "expected positive integer");
+  const sourceRefs = strings(v.sourceRefs, `${path}.sourceRefs`);
+  if (!sourceRefs.length) fail(`${path}.sourceRefs`, "expected public source reference");
   return {
     id: string(v.id, `${path}.id`), symbol: string(v.symbol, `${path}.symbol`),
     type: oneOf(v.type, `${path}.type`, EVENT_TYPES), date: date(v.date, `${path}.date`),
+    observedAt: timestamp(v.observedAt, `${path}.observedAt`),
     title: string(v.title, `${path}.title`), importance: oneOf(v.importance, `${path}.importance`, ["low", "medium", "high"]),
-    sourceCount: v.sourceCount as number, summary: string(v.summary, `${path}.summary`),
+    sourceCount: v.sourceCount as number, sourceRefs, summary: string(v.summary, `${path}.summary`),
   };
+}
+
+/** Validate a public artifact before the browser combines it with local data. */
+export function parsePublicMarketEvents(value: unknown, publicSymbols: ReadonlySet<string>): NormalizedEvent[] {
+  const events = array(value, "events", event);
+  const ids = new Set<string>();
+  for (const item of events) {
+    if (!publicSymbols.has(item.symbol)) fail(`events.${item.id}.symbol`, "symbol outside public universe");
+    if (ids.has(item.id)) fail(`events.${item.id}`, "duplicate event id");
+    ids.add(item.id);
+  }
+  return events;
 }
 
 function assessment(value: unknown, path: string): TickerAssessment {
@@ -167,8 +192,7 @@ export function parseInvestmentBrief(value: unknown): InvestmentBriefV1 {
   if (v.schema !== INVESTMENT_BRIEF_SCHEMA) fail("brief.schema", "unsupported schema version");
   const period = object(v.period, "brief.period", ["from", "to"]);
   const summary = object(v.portfolioSummary, "brief.portfolioSummary", ["attention", "headline", "keyRisks", "keyOpportunities"]);
-  const generatedAt = string(v.generatedAt, "brief.generatedAt");
-  if (Number.isNaN(Date.parse(generatedAt)) || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(generatedAt)) fail("brief.generatedAt", "invalid timestamp");
+  const generatedAt = timestamp(v.generatedAt, "brief.generatedAt");
   const from = date(period.from, "brief.period.from");
   const to = date(period.to, "brief.period.to");
   if (from > to) fail("brief.period", "from is after to");

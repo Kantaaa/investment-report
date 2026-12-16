@@ -70,6 +70,7 @@ describe("portfolio decision thresholds", () => {
     expect(decision.positionSizeState).toBe("oversized");
     expect(decision.signal).toMatchObject({ kind: "trim-review", driver: "risk-management" });
     expect(generatePreliminaryDecision({ ...employee, policy: "active-conviction" }).signal.kind).toBe("hold");
+    expect(generatePreliminaryDecision({ ...complete, policy: "employee-stock", weightPct: 15 }).signal).toMatchObject({ kind: "review", driver: "uncertainty" });
   });
 
   it("reviews missing data and level crossings without automatic sales", () => {
