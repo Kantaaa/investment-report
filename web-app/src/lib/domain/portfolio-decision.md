@@ -1,10 +1,10 @@
 # Preliminary portfolio decision rules
 
-The browser combines local positions and the existing `Thesis` record with public market data. Briefs containing ticker assessments are local records. Public event artifacts can use `NormalizedEvent`, but must not contain holdings, weights, risk profiles, or personalized signals. The `investment-brief-v1` parser rejects unknown fields and schema versions before storing an imported or generated brief.
+The browser combines local positions and the existing `Thesis` record with public market data. Briefs containing ticker assessments are local records. Public event artifacts use `NormalizedEvent` and must pass `parsePublicMarketEvents` with a fixed public symbol universe before use. Events require a public source reference and a stable first-observed timestamp. They must not contain holdings, weights, risk profiles, or personalized signals. The `investment-brief-v1` parser rejects unknown fields and schema versions before storing an imported or generated brief.
 
 ## Assumptions and precedence
 
-1. A risk profile is per ticker. `employee-stock` can supply its own employer exposure profile, which takes precedence over the ordinary profile. Profiles must satisfy `0 <= target <= soft <= hard <= 100`.
+1. A risk profile is per ticker. `employee-stock` requires its own employer exposure profile; if absent, concentration is uncertain and needs review. Ordinary equity limits never substitute. Profiles must satisfy `0 <= target <= soft <= hard <= 100`.
 2. Weight below target is `small`; target through below soft is `normal`; reaching soft is `elevated`; reaching hard is `oversized`. A missing or invalid weight is `uncertain`, not zero.
 3. A profit review level crosses only when the previous gain is below it and the current gain reaches it. Add trade levels cross downward; trim and sell levels cross upward. Missing previous or current prices create no crossing. Prices must be positive.
 4. Signal precedence is broken thesis, sell level, hard concentration, trim level, weakening thesis, soft concentration, extreme valuation, profit review, add level, expensive valuation, ordinary price move, incomplete evidence, high opportunity cost, supported add, then hold. The first applicable rule wins. Expensive valuation triggers review for active, employee, and speculative policies; core and yolo wait for extreme valuation or another trigger.

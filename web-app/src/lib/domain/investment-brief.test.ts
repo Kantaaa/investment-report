@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseInvestmentBrief } from "./investment-brief";
+import { parseInvestmentBrief, parsePublicMarketEvents } from "./investment-brief";
 
 const brief = {
   schema: "investment-brief-v1",
@@ -13,7 +13,7 @@ const brief = {
     signal: { kind: "hold", explanation: "No review trigger.", driver: "both" },
     thesisDrivers: ["Evidence remains intact."], riskDrivers: [], eventIds: ["evt_1"],
   }],
-  events: [{ id: "evt_1", symbol: "ABC", type: "earnings", date: "2026-12-16", title: "Results", importance: "medium", sourceCount: 1, summary: "Results published." }],
+  events: [{ id: "evt_1", symbol: "ABC", type: "earnings", date: "2026-12-16", observedAt: "2026-12-16T16:30:00Z", title: "Results", importance: "medium", sourceCount: 1, sourceRefs: ["data/company/ABC.json"], summary: "Results published." }],
   needsAttention: [], portfolioChanges: [{ kind: "ticker", id: "ABC" }],
   worthKnowing: [{ kind: "event", id: "evt_1" }], noMaterialChange: [],
 };
@@ -28,5 +28,15 @@ describe("investment-brief-v1 validation", () => {
     expect(() => parseInvestmentBrief({ ...brief, tickers: [{ ...brief.tickers[0], signal: { ...brief.tickers[0].signal, kind: "buy-now" } }] })).toThrow(/signal.kind/);
     expect(() => parseInvestmentBrief({ ...brief, worthKnowing: [{ kind: "event", id: "missing" }] })).toThrow(/unknown reference/);
     expect(() => parseInvestmentBrief({ ...brief, tickers: [{ ...brief.tickers[0], quantity: 100 }] })).toThrow(/unknown field/);
+  });
+
+  it("allows only sourced events for the configured public universe", () => {
+    const [event] = brief.events;
+    expect(parsePublicMarketEvents([event], new Set(["ABC"]))).toEqual([event]);
+    expect(() => parsePublicMarketEvents([event], new Set(["XYZ"]))).toThrow(/public universe/);
+    expect(() => parsePublicMarketEvents([{ ...event, quantity: 10 }], new Set(["ABC"]))).toThrow(/unknown field/);
+    expect(() => parsePublicMarketEvents([{ ...event, sourceRefs: [] }], new Set(["ABC"]))).toThrow(/sourceRefs/);
+    expect(() => parsePublicMarketEvents([{ ...event, observedAt: "bad" }], new Set(["ABC"]))).toThrow(/observedAt/);
+    expect(() => parsePublicMarketEvents([event, event], new Set(["ABC"]))).toThrow(/duplicate event id/);
   });
 });

@@ -73,7 +73,7 @@ export function crossedTradeLevels(
 export interface PreliminaryDecisionInput {
   policy: HoldingPolicy;
   riskProfile?: RiskProfile;
-  /** Separate employer exposure limits take precedence for employee-stock. */
+  /** Employer exposure needs its own limits; ordinary equity limits never substitute. */
   employeeStockRiskProfile?: RiskProfile;
   weightPct?: number | null;
   thesis?: Thesis;
@@ -115,7 +115,7 @@ export function generatePreliminaryDecision(input: PreliminaryDecisionInput): Pr
     throw new RangeError("Price move review level must be positive and finite");
   }
   const profile = input.policy === "employee-stock"
-    ? input.employeeStockRiskProfile ?? input.riskProfile
+    ? input.employeeStockRiskProfile
     : input.riskProfile;
   const check = profile
     ? checkConcentration(input.weightPct, profile)
@@ -139,7 +139,7 @@ export function generatePreliminaryDecision(input: PreliminaryDecisionInput): Pr
   }
 
   const moveReviewApplies = input.policy !== "core-long" && input.policy !== "yolo";
-  if (moveReviewApplies && input.priceMoveReviewPct !== undefined && input.previousPrice != null && input.currentPrice != null && input.previousPrice > 0 && Number.isFinite(input.currentPrice) && input.currentPrice > 0) {
+  if (moveReviewApplies && input.priceMoveReviewPct !== undefined && input.previousPrice != null && input.currentPrice != null && Number.isFinite(input.previousPrice) && input.previousPrice > 0 && Number.isFinite(input.currentPrice) && input.currentPrice > 0) {
     const movePct = Math.abs((input.currentPrice / input.previousPrice - 1) * 100);
     if (movePct >= input.priceMoveReviewPct) return result("review", "risk-management", "Price move reached the configured review level.");
   }
