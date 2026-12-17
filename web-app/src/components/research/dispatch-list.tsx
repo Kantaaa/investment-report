@@ -20,7 +20,7 @@ export function DispatchList({ items, onSelect, query }: DispatchListProps) {
     <div className="space-y-4">
       <SectionHeader
         title="Your notes"
-        caption="Research, theories, and thoughts before and after a purchase."
+        caption="Dated thoughts before and after a purchase. Ticker is optional."
       />
       {items.length === 0 && !needle ? (
         <div className="rounded-lg border border-border-subtle bg-surface p-card-padding font-body-compact text-body-compact text-text-secondary">
@@ -35,13 +35,13 @@ export function DispatchList({ items, onSelect, query }: DispatchListProps) {
               <button
                 type="button"
                 onClick={() => onSelect(d.id)}
-                className="w-full text-left rounded-lg border border-border-subtle bg-surface px-card-padding py-3 hover:bg-surface-variant/40 transition-colors"
+                className="w-full min-w-0 text-left rounded-lg border border-border-subtle bg-surface px-card-padding py-3 hover:bg-surface-variant/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
               >
-                <div className="flex items-center justify-between gap-3 mb-1">
-                  <h3 className="font-h2 text-h2 text-text-primary truncate">{d.title}</h3>
-                  {d.ticker ? <Tag className="font-data-mono shrink-0">{d.ticker}</Tag> : null}
+                <div className="mb-1 flex min-w-0 flex-wrap items-center justify-between gap-2">
+                  <h3 className="min-w-0 font-h2 text-h2 text-text-primary break-words">{d.title}</h3>
+                  <Tag className="font-data-mono shrink-0">{d.ticker || "Without ticker"}</Tag>
                 </div>
-                <div className="flex items-center gap-2 font-label-caps text-label-caps text-text-secondary uppercase">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-label-caps text-label-caps text-text-secondary uppercase">
                   <span>{fmtDate(d.createdAt)}</span>
                   {d.updatedAt ? <span>· edited {fmtDate(d.updatedAt)}</span> : null}
                   {d.type ? <span>· {TYPE_LABEL[d.type]}</span> : null}
