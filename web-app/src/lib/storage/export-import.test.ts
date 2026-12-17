@@ -4,6 +4,7 @@ import { DATASET_REGISTRY } from "./registry";
 import { getDispatches } from "./research-dispatches-store";
 import { BRIEF_HISTORY_KEY, loadBriefHistory, saveBrief } from "./brief-history-store";
 import { syntheticBrief } from "./fixtures/synthetic-brief";
+import { loadBriefConfigs, loadBriefSnapshot, saveBriefSnapshot, saveHoldingConfig } from "./brief-generation-store";
 import {
   deleteAllFiles,
   getFile,
@@ -35,6 +36,8 @@ describe("backup import and export", () => {
     const note = { id: "note-1", title: "Before purchase", body: "My thesis", ticker: "NVDA", type: "theory", phase: "before_buy", metrics: [{ label: "My target", value: "$240" }], createdAt: "2026-01-01T00:00:00Z" };
     localStorage.setItem(DATASET_REGISTRY.dispatches.key, JSON.stringify([note]));
     saveBrief(syntheticBrief("sample", "2026-11-13T12:00:00Z"));
+    saveHoldingConfig("NVDA", { policy: "employee-stock", employeeStockRiskProfile: { targetWeightPct: 5, softMaxWeightPct: 10, hardMaxWeightPct: 15 }, thesisState: "intact", valuationState: "fair", opportunityCostState: "low" });
+    saveBriefSnapshot({ briefId: "sample", positions: [{ symbol: "NVDA", quantity: 2, avgPrice: 100, currency: "USD" }], configs: loadBriefConfigs(), theses: {}, quotes: {} });
     await replaceAllFilesFromBackup([{
       meta: { id: "file-1", thesisSymbol: "NVDA", name: "note.txt", mimeType: "text/plain", kind: "text", size: 5, uploadedAt: "2026-01-01T00:00:00Z" },
       blob: new Blob(["hello"], { type: "text/plain" }),
@@ -50,6 +53,8 @@ describe("backup import and export", () => {
     expect(JSON.parse(localStorage.getItem(DATASET_REGISTRY.portfolioTransactions.key)!)).toEqual(ledger);
     expect(getDispatches()).toEqual([note]);
     expect(loadBriefHistory()).toMatchObject({ ok: true, briefs: [{ id: "sample" }] });
+    expect(loadBriefConfigs().NVDA.employeeStockRiskProfile?.hardMaxWeightPct).toBe(15);
+    expect(loadBriefSnapshot()?.briefId).toBe("sample");
     const restored = await getFile("file-1");
     expect(restored?.meta.name).toBe("note.txt");
     expect(restored ? await readBlobText(restored.blob) : null).toBe("hello");

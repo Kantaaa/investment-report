@@ -6,7 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/stitch";
 import type { BriefSectionReference, InvestmentBriefV1, TickerAssessment } from "@/lib/domain/investment-brief";
+import type { QuoteSnapshotMap } from "@/lib/domain/quote-data";
 import { BRIEF_HISTORY_KEY, loadBriefHistory, saveBrief } from "@/lib/storage/brief-history-store";
+import { BriefGenerator } from "./brief-generator";
 
 const sectionConfig = [
   { key: "needsAttention", title: "Needs attention", empty: "Nothing needs attention in this brief." },
@@ -109,7 +111,7 @@ export function BriefDetail({ brief, latest }: { brief: InvestmentBriefV1; lates
   );
 }
 
-export function BriefsClient() {
+export function BriefsClient({ quotes, publicSymbols, publicEvents, eventError }: { quotes: QuoteSnapshotMap; publicSymbols: string[]; publicEvents: unknown; eventError: string | null }) {
   const [briefs, setBriefs] = useState<InvestmentBriefV1[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -152,14 +154,15 @@ export function BriefsClient() {
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-1"><h1 className="font-h1 text-h1 text-text-primary">Portfolio briefs</h1><p className="font-body-compact text-body-compact text-text-secondary">Saved structured briefs stay in this browser. Import a version 1 brief to add it to your history.</p></div>
+        <div className="space-y-1"><h1 className="font-h1 text-h1 text-text-primary">Portfolio briefs</h1><p className="font-body-compact text-body-compact text-text-secondary">Generate a brief from local holdings, or import a version 1 brief. Saved briefs stay in this browser.</p></div>
         <Button type="button" onClick={() => inputRef.current?.click()} disabled={Boolean(error)}><Upload aria-hidden="true" /> Import brief JSON</Button>
         <input ref={inputRef} type="file" accept="application/json,.json" className="sr-only" tabIndex={-1} aria-label="Choose brief JSON file" onChange={importFile} />
       </header>
       {status ? <p role="status" className="text-sm text-text-secondary">{status}</p> : null}
+      {!error ? <BriefGenerator quotes={quotes} publicSymbols={publicSymbols} publicEvents={publicEvents} eventError={eventError} onGenerated={(brief) => { const result = loadBriefHistory(); if (result.ok) { setBriefs(result.briefs); setSelectedId(brief.id); setStatus(null); } else setError(result.message); }} /> : null}
       {error ? <Card className="p-card-padding" role="alert"><p>Saved brief history could not be read: {error}</p><p className="text-sm text-text-secondary">Restore a valid backup in Settings before importing another brief. Existing data was not changed.</p></Card> : null}
       {!loaded ? <p role="status">Loading local brief history…</p> : null}
-      {loaded && !error && !latest ? <Card className="p-card-padding"><p className="font-medium">No saved briefs yet.</p><p className="text-sm text-text-secondary">Import a structured investment-brief-v1 JSON file to see your first brief.</p></Card> : null}
+      {loaded && !error && !latest ? <Card className="p-card-padding"><p className="font-medium">No saved briefs yet.</p><p className="text-sm text-text-secondary">Generate one from your holdings or import a structured investment-brief-v1 JSON file.</p></Card> : null}
       {latest && selected ? (
         <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
           <div className="min-w-0"><BriefDetail brief={selected} latest={latest} /></div>

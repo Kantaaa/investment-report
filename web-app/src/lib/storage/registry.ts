@@ -12,6 +12,8 @@ export const DATASET_REGISTRY = {
   theses: { key: "theses", version: 1, defaultValue: {} },
   quarterlyReviews: { key: "quarterly_reviews", version: 1, defaultValue: [] },
   briefHistory: { key: "investment_brief_history", version: 1, defaultValue: [] },
+  briefConfigs: { key: "investment_brief_configs", version: 1, defaultValue: {} },
+  briefSnapshot: { key: "investment_brief_snapshot", version: 1, defaultValue: null },
 } as const;
 
 export type DatasetId = keyof typeof DATASET_REGISTRY;

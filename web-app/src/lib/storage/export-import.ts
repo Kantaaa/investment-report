@@ -7,6 +7,7 @@ import {
 } from "./research-files-store";
 import { readJsonResult, removeKey, writeJson } from "./local-storage";
 import { parseBriefHistory } from "./brief-history-store";
+import { parseBriefConfigs, parseBriefSnapshot } from "./brief-generation-store";
 import { DATASET_IDS, DATASET_REGISTRY, type DatasetId } from "./registry";
 
 export const EXPORT_SCHEMA = "investment-report-v3" as const;
@@ -41,7 +42,10 @@ function readDataset(id: DatasetId): unknown {
   const result = readJsonResult<unknown>(entry.key);
   if (!result.ok) throw new Error(result.message);
   const value = result.status === "missing" ? entry.defaultValue : result.value;
-  return id === "briefHistory" ? parseBriefHistory(value) : value;
+  if (id === "briefHistory") return parseBriefHistory(value);
+  if (id === "briefConfigs") return parseBriefConfigs(value);
+  if (id === "briefSnapshot") return parseBriefSnapshot(value);
+  return value;
 }
 
 function bytesToBase64(bytes: Uint8Array): string {
@@ -147,6 +151,8 @@ export function parseImportText(raw: string): ImportValidationResult {
     if (!Object.hasOwn(data, "briefHistory")) return { ok: false, reason: "Version 3 backup is missing brief history." };
     try {
       parseBriefHistory(data.briefHistory);
+      if (Object.hasOwn(data, "briefConfigs")) parseBriefConfigs(data.briefConfigs);
+      if (Object.hasOwn(data, "briefSnapshot")) parseBriefSnapshot(data.briefSnapshot);
     } catch (error) {
       return { ok: false, reason: `Invalid brief history: ${error instanceof Error ? error.message : "unknown error"}` };
     }
@@ -174,6 +180,8 @@ export async function applyImport(payload: ImportPayload): Promise<void> {
   if (payload.schema === EXPORT_SCHEMA) {
     if (!Object.hasOwn(importedData, "briefHistory")) throw new Error("Version 3 backup is missing brief history.");
     importedData.briefHistory = parseBriefHistory(importedData.briefHistory);
+    importedData.briefConfigs = parseBriefConfigs(importedData.briefConfigs ?? {});
+    importedData.briefSnapshot = parseBriefSnapshot(importedData.briefSnapshot ?? null);
   } else {
     // Older backups never owned this dataset, even if an unexpected field is present.
     delete importedData.briefHistory;
